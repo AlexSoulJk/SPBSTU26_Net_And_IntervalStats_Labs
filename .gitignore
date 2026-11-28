@@ -1,1 +1,8 @@
 specs
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.toc
+*.lof
