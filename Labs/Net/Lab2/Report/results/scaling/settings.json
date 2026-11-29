@@ -1,0 +1,26 @@
+{
+  "settings": {
+    "link_cost": 1.0,
+    "link_delay": 0.05,
+    "hello_interval": 1.0,
+    "dead_interval": 4.0,
+    "retransmit_interval": 0.5
+  },
+  "node_counts": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "topologies": [
+    "line",
+    "ring",
+    "star"
+  ],
+  "warmup": 10.0,
+  "convergence_limit": 30.0,
+  "data_guard": 10.0,
+  "ttl_multiplier": 2,
+  "repeats": 10,
+  "seed": 42
+}

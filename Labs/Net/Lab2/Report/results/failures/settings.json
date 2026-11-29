@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "node_count": 8,
+    "link_cost": 1.0,
+    "link_delay": 0.05,
+    "hello_interval": 1.0,
+    "dead_interval": 4.0,
+    "retransmit_interval": 0.5
+  },
+  "failure_rates": [
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "repair_time": 5.0,
+  "warmup": 10.0,
+  "duration": 300.0,
+  "data_interval": 0.5,
+  "repeats": 10,
+  "seed": 42,
+  "convergence_limit": 30.0,
+  "topologies": [
+    "line",
+    "ring",
+    "star"
+  ]
+}

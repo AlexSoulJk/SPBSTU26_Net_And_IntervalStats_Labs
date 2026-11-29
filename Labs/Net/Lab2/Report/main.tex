@@ -1,0 +1,87 @@
+\documentclass[a4paper,12pt,twoside]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[russian]{babel}
+\usepackage[inner=25mm,outer=20mm,top=25mm,bottom=25mm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{indentfirst}
+\usepackage{tocloft}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{unicode=true,hidelinks}
+\captionsetup{labelsep=period,font=small,skip=8pt}
+\addto\captionsrussian{\renewcommand{\figurename}{Рис.}}
+\setlist[itemize]{leftmargin=9mm,itemsep=3pt,topsep=8pt}
+\setlength{\parindent}{8mm}
+\setlength{\parskip}{0pt}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\linespread{1.08}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{16pt}{8pt}
+\titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{12pt}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO,RE]{\small\leftmark}
+\renewcommand{\sectionmark}[1]{\markboth{\MakeUppercase{\thesection\quad #1}}{}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\DeclareRobustCommand{\sym}[2]{\hyperlink{notation:#1}{\ensuremath{#2}}}
+
+\newcommand{\resultplot}[2]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{#1}{\includegraphics[width=0.85\textwidth]{#1}}%
+      {\fbox{\parbox{0.8\textwidth}{\centering Данные ещё не получены.
+       Запустите соответствующий эксперимент.}}}
+    \caption{#2}
+  \end{figure}
+}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  {\large Санкт-Петербургский политехнический университет Петра Великого\par}
+  \vspace{12mm}
+  {\large Физико-механический институт\par}
+  {\large Высшая школа прикладной математики и вычислительной физики\par}
+  \vfill
+  {\Large Компьютерные сети\par}
+  \vspace{5mm}
+  {\Large Отчёт по лабораторной работе №2\par}
+  \vspace{5mm}
+  {\Large «Динамическая маршрутизация OSPF»\par}
+  \vfill
+  \begin{flushright}
+    \begin{tabular}{l}
+      Выполнил:\\[2mm]
+      Студент: Соломатов Алексей Денисович\\[3mm]
+      Группа: 5040102/50201\\[6mm]
+      Принял: Боженов Александр Николаевич
+    \end{tabular}
+  \end{flushright}
+  \vfill
+  {2026 г.\par}
+\end{titlepage}
+\setcounter{page}{1}
+\markboth{СОДЕРЖАНИЕ}{СОДЕРЖАНИЕ}
+\tableofcontents
+\vspace{10mm}
+\listoffigures
+\clearpage
+
+\input{content}
+\end{document}

@@ -1,0 +1,73 @@
+\subsection{Маршруты при одиночном отказе}
+В каждом сценарии канал разрывается без немедленного уведомления узлов, затем восстанавливается. Таблицы показывают состояние маршрута выбранной пары и исход фактической пересылки DATA.
+
+\paragraph{Линия}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{results/topologies/line_paths.png}
+\caption[Линия: слева исходная сеть, в центре сеть после перестройки, справа после восстановления]{Линия: слева исходная сеть, в центре сеть после перестройки, справа после восстановления. Зелёным выделен фактический путь DATA, красным пунктиром --- разорванный канал.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Маршрут от узла 0 к узлу 7: линия}
+\begin{tabular}{l c c l}\toprule
+Этап & Следующий узел & Стоимость & DATA \\\midrule
+До отказа & 1 & 7 & $0\to1\to2\to3\to4\to5\to6\to7$ \\
+До обнаружения & 1 & 7 & обрыв канала \\
+После перестройки & -- & -- & нет маршрута \\
+После восстановления & 1 & 7 & $0\to1\to2\to3\to4\to5\to6\to7$ \\
+\bottomrule\end{tabular}\end{table}
+\clearpage
+\paragraph{Кольцо}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{results/topologies/ring_paths.png}
+\caption[Кольцо: слева исходная сеть, в центре сеть после перестройки, справа после восстановления]{Кольцо: слева исходная сеть, в центре сеть после перестройки, справа после восстановления. Зелёным выделен фактический путь DATA, красным пунктиром --- разорванный канал.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Маршрут от узла 0 к узлу 7: кольцо}
+\begin{tabular}{l c c l}\toprule
+Этап & Следующий узел & Стоимость & DATA \\\midrule
+До отказа & 7 & 1 & $0\to7$ \\
+До обнаружения & 7 & 1 & обрыв канала \\
+После перестройки & 1 & 7 & $0\to1\to2\to3\to4\to5\to6\to7$ \\
+После восстановления & 7 & 1 & $0\to7$ \\
+\bottomrule\end{tabular}\end{table}
+\clearpage
+\paragraph{Звезда}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{results/topologies/star_paths.png}
+\caption[Звезда: слева исходная сеть, в центре сеть после перестройки, справа после восстановления]{Звезда: слева исходная сеть, в центре сеть после перестройки, справа после восстановления. Зелёным выделен фактический путь DATA, красным пунктиром --- разорванный канал.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Маршрут от узла 1 к узлу 7: звезда}
+\begin{tabular}{l c c l}\toprule
+Этап & Следующий узел & Стоимость & DATA \\\midrule
+До отказа & 0 & 2 & $1\to0\to7$ \\
+До обнаружения & 0 & 2 & обрыв канала \\
+После перестройки & -- & -- & нет маршрута \\
+После восстановления & 0 & 2 & $1\to0\to7$ \\
+\bottomrule\end{tabular}\end{table}
+\clearpage
+\subsection{Доступность и перестройка}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{results/topologies/availability.png}
+\caption[Физическая доступность и действующие кратчайшие маршруты]{Физическая доступность и действующие кратчайшие маршруты. Штриховая линия --- разрыв, точечная --- восстановление.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Время сходимости после одиночного изменения, с}
+\begin{tabular}{l rr}\toprule
+Топология & После разрыва & После восстановления \\\midrule
+Линия & 3,95 & 1,95 \\
+Кольцо & 3,95 & 1,95 \\
+Звезда & 3,85 & 1,85 \\
+\bottomrule\end{tabular}\end{table}
+\clearpage

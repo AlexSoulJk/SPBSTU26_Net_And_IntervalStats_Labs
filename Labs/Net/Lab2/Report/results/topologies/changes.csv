@@ -1,0 +1,7 @@
+﻿topology,time,u,v,up,window_end,status,convergence,censor_reason
+line,20.25,3,4,False,60.25,converged,3.950000000000003,next_change
+line,60.25,3,4,True,90.25,converged,1.9499999999999886,observation_end
+ring,20.25,0,7,False,60.25,converged,3.950000000000003,next_change
+ring,60.25,0,7,True,90.25,converged,1.9499999999999886,observation_end
+star,20.25,0,7,False,60.25,converged,3.8500000000000014,next_change
+star,60.25,0,7,True,90.25,converged,1.8499999999999943,observation_end
