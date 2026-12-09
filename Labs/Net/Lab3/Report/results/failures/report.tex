@@ -1,0 +1,37 @@
+\begin{figure}[H]\centering
+\includegraphics[width=.97\textwidth]{results/failures/throughput.png}
+\caption{Полезная скорость и повторные передачи.}\end{figure}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Передача данных}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{r l r r r }\toprule
+$x$ & Протокол & \shortstack{Скорость,\\кбит/с} & \shortstack{Повторов\\на блок} & \shortstack{Готовность\\пути} \\\midrule
+$0$ & GBN & $481$ & $0$ & $1$ \\
+$0$ & SR & $481$ & $0$ & $1$ \\
+$0{,}001$ & GBN & $471{,}7\pm5{,}8$ & $0{,}0048\pm0{,}0031$ & $0{,}9874\pm0{,}0080$ \\
+$0{,}001$ & SR & $473{,}6\pm4{,}6$ & $0{,}0040\pm0{,}0027$ & $0{,}9874\pm0{,}0080$ \\
+$0{,}005$ & GBN & $436\pm11$ & $0{,}0258\pm0{,}0067$ & $0{,}934\pm0{,}016$ \\
+$0{,}005$ & SR & $443{,}1\pm8{,}4$ & $0{,}0226\pm0{,}0057$ & $0{,}935\pm0{,}016$ \\
+$0{,}02$ & GBN & $322\pm13$ & $0{,}124\pm0{,}016$ & $0{,}742\pm0{,}025$ \\
+$0{,}02$ & SR & $336\pm12$ & $0{,}111\pm0{,}014$ & $0{,}742\pm0{,}025$ \\
+\bottomrule\end{tabular}\end{table}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=.97\textwidth]{results/failures/relaxation.png}
+\caption{Время релаксации и незавершённые перестройки.}\end{figure}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Релаксация и возобновление доставки}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{r l r r r r }\toprule
+$x$ & Протокол & \shortstack{Релаксация,\\с} & \shortstack{Незавершённые\\перестройки} & \shortstack{Ожидание\\доставки, с} & \shortstack{Незавершённые\\ожидания} \\\midrule
+$0$ & GBN & \textemdash & \textemdash & \textemdash & \textemdash \\
+$0$ & SR & \textemdash & \textemdash & \textemdash & \textemdash \\
+$0{,}001$ & GBN & $3{,}546\pm0{,}086$ & $0{,}337\pm0{,}082$ & $0{,}62\pm0{,}29$ & $0{,}19\pm0{,}29$ \\
+$0{,}001$ & SR & $3{,}546\pm0{,}086$ & $0{,}337\pm0{,}082$ & $0{,}48\pm0{,}25$ & $0{,}32\pm0{,}37$ \\
+$0{,}005$ & GBN & $3{,}462\pm0{,}075$ & $0{,}598\pm0{,}036$ & $0{,}567\pm0{,}081$ & $0{,}239\pm0{,}090$ \\
+$0{,}005$ & SR & $3{,}458\pm0{,}071$ & $0{,}598\pm0{,}036$ & $0{,}56\pm0{,}11$ & $0{,}221\pm0{,}060$ \\
+$0{,}02$ & GBN & $3{,}09\pm0{,}10$ & $0{,}897\pm0{,}024$ & $0{,}523\pm0{,}040$ & $0{,}365\pm0{,}046$ \\
+$0{,}02$ & SR & $3{,}10\pm0{,}11$ & $0{,}897\pm0{,}024$ & $0{,}499\pm0{,}039$ & $0{,}333\pm0{,}053$ \\
+\bottomrule\end{tabular}\end{table}

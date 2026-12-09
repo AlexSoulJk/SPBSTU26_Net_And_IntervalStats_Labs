@@ -1,0 +1,32 @@
+{
+  "parameter": "\u0418\u043d\u0442\u0435\u043d\u0441\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u043e\u0442\u043a\u0430\u0437\u0430 \u043a\u0430\u043d\u0430\u043b\u0430 \u03bb, 1/\u0441",
+  "cases": [
+    {
+      "x": 0.0,
+      "rate": 0.0,
+      "repair_time": 10.0
+    },
+    {
+      "x": 0.001,
+      "rate": 0.001,
+      "repair_time": 10.0
+    },
+    {
+      "x": 0.005,
+      "rate": 0.005,
+      "repair_time": 10.0
+    },
+    {
+      "x": 0.02,
+      "rate": 0.02,
+      "repair_time": 10.0
+    }
+  ],
+  "repeats": 10,
+  "seed": 42,
+  "settings": {
+    "duration": 600.0,
+    "window": 16,
+    "timeout": 1.0
+  }
+}
